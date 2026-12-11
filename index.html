@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sougata Bhunia · PhD Researcher, Optical Metrology &amp; AI Imaging</title>
 <meta name="description" content="PhD researcher at National Taiwan University's Precision Metrology Lab. Optical critical dimension metrology, physics-informed AI super-resolution imaging, high-entropy nanomaterials.">
-<meta name="theme-color" content="#1e3a5f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a5f'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff'%3ESB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1f4b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f4b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff'%3ESB%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sougata Bhunia · PhD Researcher, Optical Metrology &amp; AI Imaging">
 <meta property="og:description" content="PhD researcher at National Taiwan University's Precision Metrology Lab: optical critical dimension metrology, physics-informed AI super-resolution imaging, high-entropy nanomaterials.">
@@ -15,44 +15,77 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
+/* ===== Colours =====
+   The site uses palette C: oxford blue, white, magenta.
+   Five more palettes are below. To try one, add data-palette="p1" (to "p5") to the <html> tag.
+   To make one permanent, copy its values into the first :root block.
+   --band / --band-ink / --band-soft : hero background and the text on it
+   --hi    : highlight on the band (reflected beam, hero button)
+   --gold  : highlight that is safe as text on the page background (section numbers, glyphs)
+   --metal : instrument bodies in the 3D scene
+   Night colours (dark mode) exist for palette C only. */
 :root{
-  --bg:#f8fafc;
-  --bg-alt:#eef2f6;
-  --surface:#f8fafc;
-  --text:#0f172a;
-  --text-soft:#334155;
-  --text-mute:#475569;
-  --accent:#1e3a5f;
-  --accent-strong:#0f2740;
-  --gold:#a84b07;
-  --teal:#0b6670;
-  --amber:#875405;
-  --green:#256a41;
-  --rule:rgba(15,23,42,.14);
-  --rule-strong:#0f172a;
-  --on-accent:#ffffff;
+  --bg:#ffffff;--bg-alt:#eef1f7;--surface:#ffffff;
+  --text:#0b1530;--text-soft:#2f3a55;--text-mute:#4a5570;
+  --accent:#0b1f4b;--accent-strong:#06122e;--gold:#c40d52;
+  --teal:#0b6670;--amber:#875405;--green:#256a41;
+  --rule:rgba(11,31,75,.15);--rule-strong:#0b1f4b;--on-accent:#ffffff;
+  --band:#0b1f4b;--band-ink:#ffffff;--band-soft:#c9d2e8;--band-rule:rgba(255,255,255,.22);
+  --hi:#e0115f;--on-hi:#ffffff;--metal:#aeb7cc;
   --maxw:1120px;
   --label:200px;
-  --font:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --font-head:'Crimson Pro',Georgia,'Times New Roman',serif;
-  --font-ui:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+/* 1. Navy #14213D, cream #F4EDE0, coral #FF6B5B */
+:root[data-palette="p1"]{
+  --bg:#F4EDE0;--bg-alt:#EBE1CF;--surface:#F4EDE0;--text:#14213D;--text-soft:#34405C;--text-mute:#4D5670;
+  --accent:#14213D;--accent-strong:#0A1226;--gold:#B23A2C;--rule:rgba(20,33,61,.16);--rule-strong:#14213D;--on-accent:#F4EDE0;
+  --band:#14213D;--band-ink:#F4EDE0;--band-soft:#CFD3DE;--hi:#FF6B5B;--on-hi:#14213D;--metal:#C9C1B2;
+}
+/* 2. Forest green #1F3D2B, sand #EBDCC4, electric purple #8B5CF6 */
+:root[data-palette="p2"]{
+  --bg:#EBDCC4;--bg-alt:#E2D0B3;--surface:#EBDCC4;--text:#1F3D2B;--text-soft:#34503F;--text-mute:#4A6152;
+  --accent:#1F3D2B;--accent-strong:#11241A;--gold:#6232C9;--rule:rgba(31,61,43,.16);--rule-strong:#1F3D2B;--on-accent:#EBDCC4;
+  --band:#1F3D2B;--band-ink:#EBDCC4;--band-soft:#C4CDBF;--hi:#8B5CF6;--on-hi:#ffffff;--metal:#CBBFA8;
+}
+/* 3. Burgundy #790B13, warm ivory #FFF0DC (two colours: ivory doubles as the highlight) */
+:root[data-palette="p3"]{
+  --bg:#FFF0DC;--bg-alt:#F6E3C8;--surface:#FFF0DC;--text:#2A0A0D;--text-soft:#4F2A2D;--text-mute:#6A4346;
+  --accent:#790B13;--accent-strong:#4F070C;--gold:#790B13;--rule:rgba(121,11,19,.16);--rule-strong:#790B13;--on-accent:#FFF0DC;
+  --band:#790B13;--band-ink:#FFF0DC;--band-soft:#F1CFC6;--hi:#FFF0DC;--on-hi:#790B13;--metal:#E2C9B4;
+}
+/* 4. Neon yellow #F5FF00, cobalt #0864E8 (yellow only on the cobalt band: it can't be read on white) */
+:root[data-palette="p4"]{
+  --bg:#ffffff;--bg-alt:#EEF3FD;--surface:#ffffff;--text:#0B1530;--text-soft:#2F3A55;--text-mute:#4A5570;
+  --accent:#0864E8;--accent-strong:#0549B0;--gold:#0864E8;--rule:rgba(8,100,232,.18);--rule-strong:#0B1530;--on-accent:#ffffff;
+  --band:#0864E8;--band-ink:#ffffff;--band-soft:#F1F5FF;--hi:#F5FF00;--on-hi:#0B1530;--metal:#D8E3F7;
+}
+/* 5. Pale sage ivory #E5E8CE, muted sage #789575 (#4A6447 is a darker sage added for readable links) */
+:root[data-palette="p5"]{
+  --bg:#E5E8CE;--bg-alt:#D9DDBD;--surface:#E5E8CE;--text:#1D261C;--text-soft:#33402F;--text-mute:#465243;
+  --accent:#4A6447;--accent-strong:#2F4A2C;--gold:#4A6447;--rule:rgba(29,38,28,.16);--rule-strong:#1D261C;--on-accent:#E5E8CE;
+  --band:#789575;--band-ink:#1D261C;--band-soft:#1D261C;--band-rule:rgba(29,38,28,.25);--hi:#E5E8CE;--on-hi:#1D261C;--metal:#F2F3E6;
 }
 :root[data-theme="dark"]{
-  --bg:#12151b;--bg-alt:#181c24;--surface:#12151b;
-  --text:#e7e5e0;--text-soft:#c9ccd2;--text-mute:#a3abb8;
-  --accent:#9db8da;--accent-strong:#c3d5ec;--gold:#e3a55a;
+  --bg:#070f26;--bg-alt:#0c1736;--surface:#070f26;
+  --text:#e8ecf6;--text-soft:#c3cbe0;--text-mute:#9ba6c2;
+  --accent:#9fb3e6;--accent-strong:#c7d3f2;--gold:#ff6b98;
   --teal:#5fd6d9;--amber:#e8b262;--green:#7bd6a0;
-  --rule:rgba(231,229,224,.16);--rule-strong:#e7e5e0;--on-accent:#12151b;
+  --rule:rgba(232,236,246,.16);--rule-strong:#e8ecf6;--on-accent:#070f26;
+  --band:#0b1f4b;--band-ink:#ffffff;--band-soft:#c9d2e8;--band-rule:rgba(255,255,255,.22);--hi:#ff4f8b;--on-hi:#070f26;--metal:#aeb7cc;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#12151b;--bg-alt:#181c24;--surface:#12151b;
-    --text:#e7e5e0;--text-soft:#c9ccd2;--text-mute:#a3abb8;
-    --accent:#9db8da;--accent-strong:#c3d5ec;--gold:#e3a55a;
+    --bg:#070f26;--bg-alt:#0c1736;--surface:#070f26;
+    --text:#e8ecf6;--text-soft:#c3cbe0;--text-mute:#9ba6c2;
+    --accent:#9fb3e6;--accent-strong:#c7d3f2;--gold:#ff6b98;
     --teal:#5fd6d9;--amber:#e8b262;--green:#7bd6a0;
-    --rule:rgba(231,229,224,.16);--rule-strong:#e7e5e0;--on-accent:#12151b;
+    --rule:rgba(232,236,246,.16);--rule-strong:#e8ecf6;--on-accent:#070f26;
+    --band:#0b1f4b;--band-ink:#ffffff;--band-soft:#c9d2e8;--band-rule:rgba(255,255,255,.22);--hi:#ff4f8b;--on-hi:#070f26;--metal:#aeb7cc;
   }
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -111,12 +144,12 @@ nav.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:6px
 .btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
 
 /* hero */
-.hero{padding:clamp(56px,9vw,104px) 0 clamp(48px,7vw,80px)}
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px);background:var(--band);color:var(--band-ink)}
 .hero-mesh{display:none}
-.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,24vw,260px);grid-template-areas:"text photo";gap:clamp(28px,6vw,72px);align-items:start}
-.hero-inner > .avatar-wrap{grid-area:photo}
-.hero-inner > div:not(.avatar-wrap){grid-area:text}
-.avatar-wrap{width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--bg-alt);border:1px solid var(--rule);margin-top:8px}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"text stage";gap:clamp(24px,4vw,56px);align-items:center}
+.hero-inner > div{grid-area:text}
+.hero-inner > .stage{grid-area:stage}
+.avatar-wrap{width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--band-rule);border:2px solid var(--band-rule);margin-bottom:20px}
 .avatar-wrap picture{display:block;width:100%;height:100%}
 .avatar-wrap img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero h1{font-size:clamp(46px,7.4vw,88px);font-weight:600;line-height:1;letter-spacing:-.02em;margin-bottom:22px}
@@ -131,6 +164,30 @@ nav.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:6px
 .fact + .fact{padding-left:18px;border-left:1px solid var(--rule)}
 .fact .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mute);margin-bottom:2px}
 .fact .v{font-size:16px;font-weight:600;color:var(--text)}
+/* hero sits on the coloured band */
+.hero h1{color:var(--band-ink)}
+.hero .eyebrow{color:var(--band-soft)}
+.hero .tagline{font-style:normal;font-weight:500;color:var(--band-ink)}
+.hero .bio{color:var(--band-soft)}
+.hero .btn-primary{background:var(--hi);color:var(--on-hi)}
+.hero .btn-primary:hover{background:var(--hi);color:var(--on-hi);filter:brightness(1.08)}
+.hero .social-btn{color:var(--band-soft)}
+.hero .social-btn:hover{color:var(--band-ink)}
+.hero .facts{border-top-color:var(--band-rule);border-bottom-color:var(--band-rule)}
+.hero .fact + .fact{border-left-color:var(--band-rule)}
+.hero .fact .k{color:var(--band-soft)}
+.hero .fact .v{color:var(--band-ink)}
+.hero :focus-visible{outline-color:var(--band-ink)}
+/* 3D ellipsometer */
+.stage{margin:0}
+.stage-view{position:relative;aspect-ratio:16/11;min-height:280px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage-view.dragging{cursor:grabbing}
+.stage-view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.stage-label{position:absolute;transform:translate(-50%,-50%);font:600 12px/1.2 var(--font-ui);color:var(--band-ink);background:color-mix(in srgb,var(--band) 72%,transparent);padding:3px 7px;border-radius:3px;white-space:nowrap;pointer-events:none}
+.stage figcaption{font-family:var(--font-ui);font-size:13px;line-height:1.5;color:var(--band-soft);margin-top:10px;max-width:560px}
+.stage-fallback{display:none}
+.stage.no-3d .stage-view{display:none}
+.stage.no-3d .stage-fallback{display:block;color:var(--band-soft);font-family:var(--font-ui);font-size:15px}
 
 /* research interests */
 .cards-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin-top:4px}
@@ -255,8 +312,8 @@ footer.site{border-top:1px solid var(--rule-strong);background:var(--bg-alt)}
   nav.links a{font-family:var(--font-head);font-size:24px;color:var(--text);min-height:56px;width:100%;border-bottom:1px solid var(--rule)}
   nav.links a.active::after{display:none}
   .nav-toggle{display:flex}
-  .hero-inner{grid-template-columns:1fr;grid-template-areas:"photo" "text"}
-  .avatar-wrap{width:min(46vw,200px);margin:0}
+  .hero-inner{grid-template-columns:1fr;grid-template-areas:"text" "stage"}
+  .stage-view{aspect-ratio:4/3;min-height:260px}
   .pub{grid-template-columns:1fr}
   .pub-status{padding-top:0}
   .talk-row{grid-template-columns:1fr}
@@ -281,7 +338,6 @@ footer.site{border-top:1px solid var(--rule-strong);background:var(--bg-alt)}
   [data-reveal]{opacity:1;transform:none;transition:none}
 }
 html.has-motion [data-reveal]{transition:none}
-html.has-motion .hero-inner > .avatar-wrap,
 html.has-motion .hero-inner > div:not(.avatar-wrap) > *{opacity:0}
 html.has-motion #scrollProgress{width:100%;transform:scaleX(0);transform-origin:0 50%;transition:none}
 
@@ -331,13 +387,13 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
 <section id="hero" class="hero">
   <div class="hero-mesh" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <div class="avatar-wrap">
-      <picture>
-        <source srcset="images/profile-portrait.webp" type="image/webp">
-        <img src="images/profile-portrait.jpg" alt="Portrait of Sougata Bhunia" width="520" height="650" fetchpriority="high" decoding="async">
-      </picture>
-    </div>
     <div>
+      <div class="avatar-wrap">
+        <picture>
+          <source srcset="images/profile-portrait.webp" type="image/webp">
+          <img src="images/profile-portrait.jpg" alt="Portrait of Sougata Bhunia" width="520" height="650" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
       <p class="eyebrow">PhD Researcher · National Taiwan University</p>
       <h1>Sougata Bhunia</h1>
       <p class="tagline">I measure semiconductor structures smaller than the light used to see them.</p>
@@ -360,6 +416,12 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
         <div class="fact"><p class="k">Started / expected</p><p class="v">Feb 2026 → 2031</p></div>
       </div>
     </div>
+    <figure class="stage" id="ellipso">
+      <!-- 3D ellipsometer, drawn by the script at the bottom of this file. Drag to turn it. -->
+      <div class="stage-view" id="ellipsoView" role="img" aria-label="3D sketch of an ellipsometer: light leaves a source, passes a polarizer, reflects off a patterned wafer at 70 degrees, passes an analyzer and reaches a camera. The light is linearly polarised before the sample and elliptically polarised after it."></div>
+      <p class="stage-fallback">3D view unavailable on this device: an ellipsometer with source, polarizer, sample, analyzer and camera.</p>
+      <figcaption>Ellipsometry at 70&deg; incidence. Linear polarisation goes in; the sample changes the amplitude ratio and phase between its p and s parts, so the reflected light comes out elliptical. Drag to turn. Polarisation states are illustrative.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -1048,5 +1110,244 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
 })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script>
+/* ===== 3D ellipsometer in the hero =====
+   Three.js r128 (MIT licence), loaded from jsDelivr just above this script.
+   Geometry is to scale in arbitrary units: angle of incidence 70 deg, specular
+   (zeroth-order) reflection into the camera. The polarisation states are
+   illustrative: linear at 45 deg after the polarizer, elliptical after the
+   sample (Psi and Delta chosen for looks, not measured), linear again after
+   the analyzer.
+   To change colours, edit the CSS variables --band, --band-ink, --band-soft,
+   --hi and --metal at the top of the stylesheet; the scene reads them. */
+(function(){
+  var view = document.getElementById('ellipsoView');
+  var fig = document.getElementById('ellipso');
+  if (!view || !fig) return;
+  if (!window.THREE) { fig.classList.add('no-3d'); return; }
+  var T = THREE, renderer;
+  try { renderer = new T.WebGLRenderer({antialias: true, alpha: true}); }
+  catch (e) { fig.classList.add('no-3d'); return; }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  view.prepend(renderer.domElement);
+
+  var scene = new T.Scene();
+  var camera = new T.PerspectiveCamera(30, 1, 0.1, 200);
+  var target = new T.Vector3(0, 1.2, 0);
+  var g = new T.Group();
+  scene.add(g);
+  scene.add(new T.AmbientLight(0xffffff, 0.65));
+  var sun = new T.DirectionalLight(0xffffff, 0.85);
+  sun.position.set(3, 9, 7);
+  scene.add(sun);
+
+  var V = function(x, y, z){ return new T.Vector3(x, y, z); };
+  var TH = 70 * Math.PI / 180;
+  var uIn = V(Math.sin(TH), -Math.cos(TH), 0);   /* source -> sample */
+  var uOut = V(Math.sin(TH), Math.cos(TH), 0);   /* sample -> camera */
+  var s = V(0, 0, 1);                              /* s: normal to the plane of incidence */
+  var pIn = V(-uIn.y, uIn.x, 0), pOut = V(-uOut.y, uOut.x, 0); /* p: in the plane */
+  var D = 7, DP = 4.4;
+  var S = uIn.clone().multiplyScalar(-D), C = uOut.clone().multiplyScalar(D);
+  var P = uIn.clone().multiplyScalar(-DP), A = uOut.clone().multiplyScalar(DP);
+  var polAxis = pIn.clone().add(s).normalize();
+  var ANA = 35 * Math.PI / 180;
+  var anaAxis = pOut.clone().multiplyScalar(Math.cos(ANA)).add(s.clone().multiplyScalar(Math.sin(ANA)));
+
+  var M = {
+    inc: new T.MeshBasicMaterial({transparent: true, opacity: 0.9}),
+    out: new T.MeshBasicMaterial(),
+    metal: new T.MeshStandardMaterial({roughness: 0.45, metalness: 0.3}),
+    dark: new T.MeshStandardMaterial({roughness: 0.6}),
+    lines: new T.MeshStandardMaterial({roughness: 0.4}),
+    glass: new T.MeshBasicMaterial({transparent: true, opacity: 0.22, side: T.DoubleSide, depthWrite: false}),
+    lIn: new T.LineBasicMaterial(), lOut: new T.LineBasicMaterial(), lAna: new T.LineBasicMaterial(),
+    guide: new T.LineDashedMaterial({dashSize: 0.15, gapSize: 0.12, transparent: true, opacity: 0.7}),
+    arc: new T.LineBasicMaterial({transparent: true, opacity: 0.8})
+  };
+  function along(mesh, dir, from){ mesh.quaternion.setFromUnitVectors(from || V(0, 1, 0), dir.clone().normalize()); return mesh; }
+  function rod(a, b, r, mat){
+    var m = new T.Mesh(new T.CylinderGeometry(r, r, a.distanceTo(b), 12), mat);
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    return along(m, b.clone().sub(a));
+  }
+  function line(pts, mat){ var l = new T.Line(new T.BufferGeometry().setFromPoints(pts), mat); l.computeLineDistances(); return l; }
+
+  /* sample: wafer with a grating patch */
+  var wafer = new T.Mesh(new T.CylinderGeometry(2.4, 2.4, 0.14, 64), M.metal);
+  wafer.position.y = -0.07; g.add(wafer);
+  for (var i = -4; i <= 4; i++) {
+    var ln = new T.Mesh(new T.BoxGeometry(0.1, 0.06, 2.8), M.lines);
+    ln.position.set(i * 0.3, 0.03, 0); g.add(ln);
+  }
+  /* beams: incident (source -> sample) and specular reflection (sample -> camera) */
+  g.add(rod(S, V(0, 0, 0), 0.035, M.inc));
+  g.add(rod(V(0, 0, 0), C, 0.035, M.out));
+  [[uIn, -2.2, M.inc], [uOut, 2.2, M.out], [uIn, -5.7, M.inc], [uOut, 5.7, M.out]].forEach(function(a){
+    var cone = along(new T.Mesh(new T.ConeGeometry(0.14, 0.36, 20), a[2]), a[0]);
+    cone.position.copy(a[0].clone().multiplyScalar(Math.abs(a[1]) * (a[1] < 0 ? -1 : 1)));
+    g.add(cone);
+  });
+  /* surface normal and the two 70 deg angles */
+  g.add(line([V(0, 0, 0), V(0, 2.7, 0)], M.guide));
+  function arc(sign){
+    var pts = [];
+    for (var k = 0; k <= 24; k++) { var a = Math.PI / 2 + sign * TH * k / 24; pts.push(V(1.4 * Math.cos(a), 1.4 * Math.sin(a), 0)); }
+    return line(pts, M.arc);
+  }
+  g.add(arc(1)); g.add(arc(-1));
+  /* light source and camera point at the sample */
+  var src = new T.Group();
+  var sb = new T.Mesh(new T.BoxGeometry(0.62, 0.62, 1.3), M.metal); sb.position.z = -0.2; src.add(sb);
+  var ap = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.16, 20), M.dark); ap.rotation.x = Math.PI / 2; ap.position.z = 0.5; src.add(ap);
+  src.position.copy(S); g.add(src); src.lookAt(0, 0, 0);
+  var cam = new T.Group();
+  var cb = new T.Mesh(new T.BoxGeometry(0.9, 0.72, 0.9), M.metal); cb.position.z = -0.25; cam.add(cb);
+  var lens = new T.Mesh(new T.CylinderGeometry(0.28, 0.3, 0.55, 28), M.dark); lens.rotation.x = Math.PI / 2; lens.position.z = 0.42; cam.add(lens);
+  cam.position.copy(C); g.add(cam); cam.lookAt(0, 0, 0);
+  /* polarizer and analyzer: ring, glass and transmission axis */
+  function optic(pos, dir, axis){
+    var ring = along(new T.Mesh(new T.TorusGeometry(0.55, 0.05, 12, 48), M.metal), dir, V(0, 0, 1));
+    ring.position.copy(pos); g.add(ring);
+    var disk = along(new T.Mesh(new T.CircleGeometry(0.52, 40), M.glass), dir, V(0, 0, 1));
+    disk.position.copy(pos); g.add(disk);
+    g.add(rod(pos.clone().addScaledVector(axis, -0.5), pos.clone().addScaledVector(axis, 0.5), 0.022, M.dark));
+  }
+  optic(P, uIn, polAxis);
+  optic(A, uOut, anaAxis);
+
+  /* electric-field vectors drawn along the beam */
+  function field(n, mat){
+    var geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 6), 3));
+    g.add(new T.LineSegments(geo, mat));
+    return geo;
+  }
+  var N = 40, fIn = field(N, M.lIn), fOut = field(N, M.lOut), fAna = field(24, M.lAna);
+  var K = 2 * Math.PI / 0.9, DELTA = 1.1;
+  function drawField(t){
+    var ph = reduce ? 0 : t * 0.004;
+    var a = fIn.attributes.position.array, b = fOut.attributes.position.array, c = fAna.attributes.position.array;
+    var base = V(0, 0, 0), e = V(0, 0, 0), j, xi, phi;
+    for (j = 0; j < N; j++) {                       /* linear, 45 deg */
+      xi = DP * j / (N - 1); phi = K * xi - ph;
+      base.copy(P).addScaledVector(uIn, xi);
+      e.copy(polAxis).multiplyScalar(0.45 * Math.cos(phi));
+      a.set([base.x, base.y, base.z, base.x + e.x, base.y + e.y, base.z + e.z], j * 6);
+    }
+    for (j = 0; j < N; j++) {                       /* elliptical after reflection */
+      xi = DP * j / (N - 1); phi = K * (DP + xi) - ph;
+      base.copy(uOut).multiplyScalar(xi);
+      e.copy(s).multiplyScalar(0.45 * Math.cos(phi)).addScaledVector(pOut, 0.26 * Math.cos(phi + DELTA));
+      b.set([base.x, base.y, base.z, base.x + e.x, base.y + e.y, base.z + e.z], j * 6);
+    }
+    for (j = 0; j < 24; j++) {                      /* linear again, along the analyzer axis */
+      xi = (D - DP - 0.6) * j / 23; phi = K * (2 * DP + xi) - ph;
+      base.copy(A).addScaledVector(uOut, xi);
+      e.copy(anaAxis).multiplyScalar(0.3 * Math.cos(phi));
+      c.set([base.x, base.y, base.z, base.x + e.x, base.y + e.y, base.z + e.z], j * 6);
+    }
+    fIn.attributes.position.needsUpdate = fOut.attributes.position.needsUpdate = fAna.attributes.position.needsUpdate = true;
+  }
+  /* pulses travelling source -> sample -> camera show the direction of propagation */
+  var pulses = [], NP = 7, pg = new T.SphereGeometry(0.09, 16, 12);
+  for (i = 0; i < NP; i++) { var pm = new T.Mesh(pg, M.inc); g.add(pm); pulses.push(pm); }
+  function drawPulses(t){
+    var L = 2 * D;
+    for (var k = 0; k < NP; k++) {
+      var d = ((reduce ? 0 : t * 0.0022) + k * L / NP) % L, m = pulses[k];
+      if (d < D) { m.position.copy(S).addScaledVector(uIn, d); m.material = M.inc; }
+      else { m.position.copy(uOut).multiplyScalar(d - D); m.material = M.out; }
+    }
+  }
+  /* labels: HTML, so they stay sharp and readable */
+  var labels = [
+    ['Light source', S.clone().add(V(0, 0.75, 0))],
+    ['Polarizer', P.clone().add(V(0, 0.9, 0))],
+    ['Sample', V(0, -0.55, 2.5)],
+    ['Analyzer', A.clone().add(V(0, 0.9, 0))],
+    ['Camera (detector)', C.clone().add(V(0, 0.8, 0))],
+    ['70°', V(-0.95, 1.75, 0)],
+    ['70°', V(0.95, 1.75, 0)]
+  ].map(function(l){
+    var el = document.createElement('span');
+    el.className = 'stage-label'; el.textContent = l[0];
+    view.appendChild(el);
+    return {el: el, p: l[1]};
+  });
+  var tmp = V(0, 0, 0);
+  function placeLabels(){
+    var w = view.clientWidth, h = view.clientHeight;
+    g.updateMatrixWorld(); camera.updateMatrixWorld();
+    labels.forEach(function(l){
+      tmp.copy(l.p).applyMatrix4(g.matrixWorld).project(camera);
+      l.el.style.left = ((tmp.x + 1) / 2 * w) + 'px';
+      l.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
+    });
+  }
+  function colours(){
+    var cs = getComputedStyle(document.documentElement);
+    var v = function(n, f){ return (cs.getPropertyValue(n) || f).trim() || f; };
+    var ink = v('--band-ink', '#ffffff'), hi = v('--hi', '#e0115f'), soft = v('--band-soft', '#c9d2e8'), metal = v('--metal', '#aeb7cc'), band = v('--band', '#0b1f4b');
+    M.inc.color.set(ink); M.lIn.color.set(ink);
+    M.out.color.set(hi); M.lOut.color.set(hi); M.lAna.color.set(soft);
+    M.metal.color.set(metal); M.lines.color.set(soft);
+    M.dark.color.set(band).multiplyScalar(0.55);
+    M.glass.color.set(soft); M.guide.color.set(soft); M.arc.color.set(soft);
+  }
+  var drag = null, sway = 0;
+  function render(){ placeLabels(); renderer.render(scene, camera); }
+  function fit(){
+    var w = view.clientWidth, h = view.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    var t = Math.tan(camera.fov * Math.PI / 360);
+    var dist = Math.max(8.4 / (t * camera.aspect), 3.6 / t, 12);
+    camera.position.copy(target).addScaledVector(V(0, 0.42, 1).normalize(), dist);
+    camera.lookAt(target);
+    camera.updateProjectionMatrix();
+    render();
+  }
+  colours(); drawField(0); drawPulses(0);
+  g.rotation.y = -0.18;
+  var ro = new ResizeObserver(fit); ro.observe(view);
+  var mo = new MutationObserver(function(){ colours(); render(); });
+  mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'data-palette']});
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ colours(); render(); });
+
+  view.addEventListener('pointerdown', function(e){ drag = [e.clientX, e.clientY]; view.setPointerCapture(e.pointerId); view.classList.add('dragging'); });
+  view.addEventListener('pointermove', function(e){
+    if (!drag) return;
+    g.rotation.y = Math.max(-0.9, Math.min(0.9, g.rotation.y + (e.clientX - drag[0]) * 0.008));
+    g.rotation.x = Math.max(-0.25, Math.min(0.45, g.rotation.x + (e.clientY - drag[1]) * 0.005));
+    drag = [e.clientX, e.clientY];
+    if (reduce) render();
+  });
+  function end(){ drag = null; view.classList.remove('dragging'); }
+  view.addEventListener('pointerup', end);
+  view.addEventListener('pointercancel', end);
+
+  var onScreen = true;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(en){ onScreen = en[0].isIntersecting; });
+    io.observe(view);
+  }
+  if (!reduce) {
+    var last = 0;
+    var loop = function(t){
+      if (onScreen) {
+        if (!drag) { sway += (t - last) * 0.00025; g.rotation.y += (Math.sin(sway) * 0.35 - 0.18 - g.rotation.y) * 0.02; }
+        drawField(t); drawPulses(t); render();
+      }
+      last = t;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
 </body>
 </html>
