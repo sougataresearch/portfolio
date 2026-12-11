@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sougata Bhunia · PhD Researcher, Optical Metrology &amp; AI Imaging</title>
 <meta name="description" content="PhD researcher at National Taiwan University's Precision Metrology Lab. Optical critical dimension metrology, physics-informed AI super-resolution imaging, high-entropy nanomaterials.">
-<meta name="theme-color" content="#0b1f4b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1f4b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff'%3ESB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213D'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='700' fill='%23fff'%3ESB%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sougata Bhunia · PhD Researcher, Optical Metrology &amp; AI Imaging">
 <meta property="og:description" content="PhD researcher at National Taiwan University's Precision Metrology Lab: optical critical dimension metrology, physics-informed AI super-resolution imaging, high-entropy nanomaterials.">
@@ -15,82 +15,62 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
 <style>
 /* ===== Colours =====
-   The site uses palette C: oxford blue, white, magenta.
-   Five more palettes are below. To try one, add data-palette="p1" (to "p5") to the <html> tag.
-   To make one permanent, copy its values into the first :root block.
+   Navy #14213D, cream #F4EDE0, coral #FF6B5B.
+   Day: cream page, navy text, navy hero band. Night: navy page, cream text, deeper navy band.
+   Coral (--hi) is for the light beams, the hero button and highlights. Keep it off small text on
+   cream: it only reaches about 2.4:1 there. For small coloured text on cream use --gold, a deeper
+   coral (#A8362A, about 5:1 on the alternate cream).
    --band / --band-ink / --band-soft : hero background and the text on it
-   --hi    : highlight on the band (reflected beam, hero button)
-   --gold  : highlight that is safe as text on the page background (section numbers, glyphs)
+   --hi    : coral highlight on the band (reflected beam, hero button)
+   --gold  : coral that is safe as text on the page background (section numbers, dates)
    --metal : instrument bodies in the 3D scene
-   Night colours (dark mode) exist for palette C only. */
+   To change a colour, edit it in both the day block and the two night blocks. */
 :root{
-  --bg:#ffffff;--bg-alt:#eef1f7;--surface:#ffffff;
-  --text:#0b1530;--text-soft:#2f3a55;--text-mute:#4a5570;
-  --accent:#0b1f4b;--accent-strong:#06122e;--gold:#c40d52;
-  --teal:#0b6670;--amber:#875405;--green:#256a41;
-  --rule:rgba(11,31,75,.15);--rule-strong:#0b1f4b;--on-accent:#ffffff;
-  --band:#0b1f4b;--band-ink:#ffffff;--band-soft:#c9d2e8;--band-rule:rgba(255,255,255,.22);
-  --hi:#e0115f;--on-hi:#ffffff;--metal:#aeb7cc;
+  --bg:#F4EDE0;--bg-alt:#EAE0CC;--surface:#F8F3EA;
+  --text:#14213D;--text-soft:#34405C;--text-mute:#4D5670;
+  --accent:#14213D;--accent-strong:#0A1226;--gold:#A8362A;
+  --teal:#1F6B66;--amber:#875405;--green:#256a41;
+  --rule:rgba(20,33,61,.16);--rule-strong:#14213D;--on-accent:#F4EDE0;
+  --band:#14213D;--band-ink:#F4EDE0;--band-soft:#D3CEC4;--band-rule:rgba(244,237,224,.22);
+  --hi:#FF6B5B;--on-hi:#14213D;--metal:#C9C1B2;
   --maxw:1120px;
   --label:200px;
-  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  /* Fonts: Source Serif 4 (a serif drawn for screens) for headings and reading text,
+     Inter for labels, buttons and small interface text. Both load from Google Fonts;
+     the fallbacks are fonts most computers and phones already have. */
+  --font:'Source Serif 4',Charter,'Iowan Old Style',Georgia,serif;
+  --font-head:'Source Serif 4',Charter,'Iowan Old Style',Georgia,serif;
   --font-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-/* 1. Navy #14213D, cream #F4EDE0, coral #FF6B5B */
-:root[data-palette="p1"]{
-  --bg:#F4EDE0;--bg-alt:#EBE1CF;--surface:#F4EDE0;--text:#14213D;--text-soft:#34405C;--text-mute:#4D5670;
-  --accent:#14213D;--accent-strong:#0A1226;--gold:#B23A2C;--rule:rgba(20,33,61,.16);--rule-strong:#14213D;--on-accent:#F4EDE0;
-  --band:#14213D;--band-ink:#F4EDE0;--band-soft:#CFD3DE;--hi:#FF6B5B;--on-hi:#14213D;--metal:#C9C1B2;
-}
-/* 2. Forest green #1F3D2B, sand #EBDCC4, electric purple #8B5CF6 */
-:root[data-palette="p2"]{
-  --bg:#EBDCC4;--bg-alt:#E2D0B3;--surface:#EBDCC4;--text:#1F3D2B;--text-soft:#34503F;--text-mute:#4A6152;
-  --accent:#1F3D2B;--accent-strong:#11241A;--gold:#6232C9;--rule:rgba(31,61,43,.16);--rule-strong:#1F3D2B;--on-accent:#EBDCC4;
-  --band:#1F3D2B;--band-ink:#EBDCC4;--band-soft:#C4CDBF;--hi:#8B5CF6;--on-hi:#ffffff;--metal:#CBBFA8;
-}
-/* 3. Burgundy #790B13, warm ivory #FFF0DC (two colours: ivory doubles as the highlight) */
-:root[data-palette="p3"]{
-  --bg:#FFF0DC;--bg-alt:#F6E3C8;--surface:#FFF0DC;--text:#2A0A0D;--text-soft:#4F2A2D;--text-mute:#6A4346;
-  --accent:#790B13;--accent-strong:#4F070C;--gold:#790B13;--rule:rgba(121,11,19,.16);--rule-strong:#790B13;--on-accent:#FFF0DC;
-  --band:#790B13;--band-ink:#FFF0DC;--band-soft:#F1CFC6;--hi:#FFF0DC;--on-hi:#790B13;--metal:#E2C9B4;
-}
-/* 4. Neon yellow #F5FF00, cobalt #0864E8 (yellow only on the cobalt band: it can't be read on white) */
-:root[data-palette="p4"]{
-  --bg:#ffffff;--bg-alt:#EEF3FD;--surface:#ffffff;--text:#0B1530;--text-soft:#2F3A55;--text-mute:#4A5570;
-  --accent:#0864E8;--accent-strong:#0549B0;--gold:#0864E8;--rule:rgba(8,100,232,.18);--rule-strong:#0B1530;--on-accent:#ffffff;
-  --band:#0864E8;--band-ink:#ffffff;--band-soft:#F1F5FF;--hi:#F5FF00;--on-hi:#0B1530;--metal:#D8E3F7;
-}
-/* 5. Pale sage ivory #E5E8CE, muted sage #789575 (#4A6447 is a darker sage added for readable links) */
-:root[data-palette="p5"]{
-  --bg:#E5E8CE;--bg-alt:#D9DDBD;--surface:#E5E8CE;--text:#1D261C;--text-soft:#33402F;--text-mute:#465243;
-  --accent:#4A6447;--accent-strong:#2F4A2C;--gold:#4A6447;--rule:rgba(29,38,28,.16);--rule-strong:#1D261C;--on-accent:#E5E8CE;
-  --band:#789575;--band-ink:#1D261C;--band-soft:#1D261C;--band-rule:rgba(29,38,28,.25);--hi:#E5E8CE;--on-hi:#1D261C;--metal:#F2F3E6;
-}
+/* Night colours: used when the toggle is set to dark, or when the visitor's system is dark and they
+   have not picked light. Keep the two blocks below identical. */
 :root[data-theme="dark"]{
-  --bg:#070f26;--bg-alt:#0c1736;--surface:#070f26;
-  --text:#e8ecf6;--text-soft:#c3cbe0;--text-mute:#9ba6c2;
-  --accent:#9fb3e6;--accent-strong:#c7d3f2;--gold:#ff6b98;
-  --teal:#5fd6d9;--amber:#e8b262;--green:#7bd6a0;
-  --rule:rgba(232,236,246,.16);--rule-strong:#e8ecf6;--on-accent:#070f26;
-  --band:#0b1f4b;--band-ink:#ffffff;--band-soft:#c9d2e8;--band-rule:rgba(255,255,255,.22);--hi:#ff4f8b;--on-hi:#070f26;--metal:#aeb7cc;
+  --bg:#14213D;--bg-alt:#1A2A4C;--surface:#14213D;
+  --text:#F4EDE0;--text-soft:#D3CEC4;--text-mute:#A9AEBB;
+  --accent:#FF8A7C;--accent-strong:#FFB0A6;--gold:#FF8A7C;
+  --teal:#6FCFC4;--amber:#e8b262;--green:#7bd6a0;
+  --rule:rgba(244,237,224,.16);--rule-strong:#F4EDE0;--on-accent:#14213D;
+  --band:#0D172E;--band-ink:#F4EDE0;--band-soft:#D3CEC4;--band-rule:rgba(244,237,224,.22);
+  --hi:#FF6B5B;--on-hi:#14213D;--metal:#C9C1B2;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#070f26;--bg-alt:#0c1736;--surface:#070f26;
-    --text:#e8ecf6;--text-soft:#c3cbe0;--text-mute:#9ba6c2;
-    --accent:#9fb3e6;--accent-strong:#c7d3f2;--gold:#ff6b98;
-    --teal:#5fd6d9;--amber:#e8b262;--green:#7bd6a0;
-    --rule:rgba(232,236,246,.16);--rule-strong:#e8ecf6;--on-accent:#070f26;
-    --band:#0b1f4b;--band-ink:#ffffff;--band-soft:#c9d2e8;--band-rule:rgba(255,255,255,.22);--hi:#ff4f8b;--on-hi:#070f26;--metal:#aeb7cc;
+    --bg:#14213D;--bg-alt:#1A2A4C;--surface:#14213D;
+    --text:#F4EDE0;--text-soft:#D3CEC4;--text-mute:#A9AEBB;
+    --accent:#FF8A7C;--accent-strong:#FFB0A6;--gold:#FF8A7C;
+    --teal:#6FCFC4;--amber:#e8b262;--green:#7bd6a0;
+    --rule:rgba(244,237,224,.16);--rule-strong:#F4EDE0;--on-accent:#14213D;
+    --band:#0D172E;--band-ink:#F4EDE0;--band-soft:#D3CEC4;--band-rule:rgba(244,237,224,.22);
+    --hi:#FF6B5B;--on-hi:#14213D;--metal:#C9C1B2;
   }
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-optical-sizing:auto}
+.eyebrow,.fact .k,.stage-label,.status-pill,.talk-date{font-family:var(--font-ui)}
 h1,h2,h3,h4{font-family:var(--font-head);color:var(--text);font-weight:600;letter-spacing:-.005em;line-height:1.2}
 a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 a:hover{color:var(--accent-strong);text-decoration-color:currentColor}
@@ -1290,7 +1270,7 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
   function colours(){
     var cs = getComputedStyle(document.documentElement);
     var v = function(n, f){ return (cs.getPropertyValue(n) || f).trim() || f; };
-    var ink = v('--band-ink', '#ffffff'), hi = v('--hi', '#e0115f'), soft = v('--band-soft', '#c9d2e8'), metal = v('--metal', '#aeb7cc'), band = v('--band', '#0b1f4b');
+    var ink = v('--band-ink', '#F4EDE0'), hi = v('--hi', '#FF6B5B'), soft = v('--band-soft', '#D3CEC4'), metal = v('--metal', '#C9C1B2'), band = v('--band', '#14213D');
     M.inc.color.set(ink); M.lIn.color.set(ink);
     M.out.color.set(hi); M.lOut.color.set(hi); M.lAna.color.set(soft);
     M.metal.color.set(metal); M.lines.color.set(soft);
@@ -1315,7 +1295,7 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
   g.rotation.y = -0.18;
   var ro = new ResizeObserver(fit); ro.observe(view);
   var mo = new MutationObserver(function(){ colours(); render(); });
-  mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme', 'data-palette']});
+  mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ colours(); render(); });
 
   view.addEventListener('pointerdown', function(e){ drag = [e.clientX, e.clientY]; view.setPointerCapture(e.pointerId); view.classList.add('dragging'); });
