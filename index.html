@@ -243,6 +243,27 @@ a.pill{display:inline-flex;align-items:center;min-height:44px;font-weight:700;fo
 .simple-card .tag-yr{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);margin-bottom:6px;display:block}
 .simple-card h3{font-size:20px;margin-bottom:6px;line-height:1.3;color:var(--text)}
 .simple-card p{font-size:16px;color:var(--text-soft);line-height:1.6}
+/* ===== Featured award =====
+   Navy panel with a large coral figure and the poster. Coral on navy is about 5.7:1, so it is
+   safe for the large amount. Small text on the panel uses --band-soft. */
+.award-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:clamp(24px,4vw,48px);align-items:center;background:var(--band);color:var(--band-ink);padding:clamp(24px,4vw,40px);margin:8px 0 40px;border-radius:4px}
+.award-feature .tag-yr{font-family:var(--font-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--band-soft);display:block;margin-bottom:10px}
+.award-feature h3{color:var(--band-ink);font-size:clamp(24px,3vw,32px);line-height:1.2;margin-bottom:10px}
+.award-feature .award-amount{font-family:var(--font-head);font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1;color:var(--hi);margin:6px 0 14px}
+.award-feature p{color:var(--band-soft);font-size:16px;line-height:1.6;max-width:520px}
+.award-feature a.poster{display:block;border-radius:3px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(1.5deg);transition:transform .25s ease}
+.award-feature a.poster:hover,.award-feature a.poster:focus-visible{transform:rotate(0) scale(1.02)}
+.award-feature a.poster:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
+.award-feature a.poster img{display:block;width:100%;height:auto}
+.award-feature .poster-note{font-family:var(--font-ui);font-size:13px;color:var(--band-soft);margin-top:12px;text-align:center}
+@media (max-width:640px){.award-feature{grid-template-columns:1fr}.award-feature a.poster{max-width:240px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.award-feature a.poster{transition:none;transform:none}}
+/* Award and certificate cards: a coral top rule and coral year so they read as highlights.
+   --gold is the deeper coral that stays readable as small text on cream. */
+.grid-cards.highlight .simple-card{border-top:2px solid var(--gold)}
+.grid-cards.highlight .simple-card .tag-yr{color:var(--gold);font-weight:700}
+.quote-card blockquote{font-size:19px;font-style:italic;line-height:1.5;color:var(--text);margin:4px 0 10px}
+.quote-card figcaption{font-family:var(--font-ui);font-size:14px;color:var(--text-mute)}
 a.simple-card{display:block;text-decoration:none;color:inherit}
 a.simple-card:hover h3{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .verify{font-family:var(--font-ui);font-size:13px;color:var(--text-mute);margin-top:8px;display:block}
@@ -346,6 +367,7 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
       <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#publications">Publications</a>
       <a href="#guide">Guide</a>
       <a href="#contact">Contact</a>
@@ -623,21 +645,8 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
 <section id="experience">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <p class="eyebrow">What I have done so far</p>
-      <h2>Work &amp; Education</h2>
-    </div>
-
-    <div class="tl-item" data-reveal>
-      <div class="tl-head"><span class="tl-logo">NTU</span><span class="tl-badge">PhD</span><h3>PhD, Nanoengineering &amp; Nanoscience</h3><span class="tl-date">Feb 2026 to present · Taipei, Taiwan</span></div>
-      <p class="tl-org">National Taiwan University · Precision Metrology Lab</p>
-      <p class="desc">Doctoral research under Prof. Liang-Chia Chen on measuring semiconductor structures smaller than the wavelength used to inspect them, across both the optical bench and the computational side of the same problem. Expected completion 2031.</p>
-      <ul>
-        <li>Building and running spectroscopic scatterometry measurements of periodic nanostructures, recovering critical dimension, height and sidewall angle by inverting an RCWA forward model rather than imaging the feature directly.</li>
-        <li>Developing physics-informed super-resolution networks trained on RCWA-simulated optical pairs, so reconstructions are constrained by what the instrument could actually have produced.</li>
-        <li>Working on the conditioning of the inverse problem: choosing wavelength, angle and polarisation regimes in which the profile parameters are genuinely separable.</li>
-        <li>Contributing to the lab's measurement and analysis toolchain in MATLAB and Python, and writing up results for publication.</li>
-      </ul>
-      <div class="pills"><span class="pill">OCD metrology</span><span class="pill">RCWA</span><span class="pill">Deep learning</span><span class="pill">Wafer inspection</span></div>
+      <p class="eyebrow">Industry and research labs</p>
+      <h2>Work Experience</h2>
     </div>
 
     <div class="tl-item" data-reveal>
@@ -667,6 +676,42 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
       <div class="pills"><span class="pill">Device fabrication</span><span class="pill">Process flow</span><span class="pill">Electrical testing</span></div>
     </div>
 
+    <!-- gallery hidden until photos are added to assets/gallery/:
+    <div class="section-head" data-reveal style="margin-top:56px;margin-bottom:22px">
+      <p class="eyebrow">Photographs</p>
+      <h2 style="font-size:clamp(20px,2.4vw,24px)">In the Lab &amp; Field</h2>
+      <p>Lab and instrument time, cleanroom workshops, talks, and the campuses this work has run between.</p>
+    </div>
+    <div class="gallery-grid" data-reveal>
+      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/bench-1.jpg</div><div class="gallery-body"><span class="gallery-tag">Lab &amp; instruments</span><p>Optical bench at NTU's Precision Metrology Lab, where the diffraction measurements are made.</p></div></div>
+      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/cleanroom-1.jpg</div><div class="gallery-body"><span class="gallery-tag">Cleanroom &amp; workshops</span><p>Cleanroom time during the INUP-i2i workshop at IIT Kharagpur.</p></div></div>
+      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/talk-1.jpg</div><div class="gallery-body"><span class="gallery-tag">Seminars &amp; talks</span><p>Presenting current work.</p></div></div>
+      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/ntu-campus.jpg</div><div class="gallery-body"><span class="gallery-tag">Taiwan &amp; travel</span><p>National Taiwan University campus, Taipei.</p></div></div>
+    </div>
+    -->
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Degrees</p>
+      <h2>Education</h2>
+    </div>
+
+    <div class="tl-item" data-reveal>
+      <div class="tl-head"><span class="tl-logo">NTU</span><span class="tl-badge">PhD</span><h3>PhD, Nanoengineering &amp; Nanoscience</h3><span class="tl-date">Feb 2026 to present · Taipei, Taiwan</span></div>
+      <p class="tl-org">National Taiwan University · Precision Metrology Lab</p>
+      <p class="desc">Doctoral research under Prof. Liang-Chia Chen on measuring semiconductor structures smaller than the wavelength used to inspect them, across both the optical bench and the computational side of the same problem. Expected completion 2031.</p>
+      <ul>
+        <li>Building and running spectroscopic scatterometry measurements of periodic nanostructures, recovering critical dimension, height and sidewall angle by inverting an RCWA forward model rather than imaging the feature directly.</li>
+        <li>Developing physics-informed super-resolution networks trained on RCWA-simulated optical pairs, so reconstructions are constrained by what the instrument could actually have produced.</li>
+        <li>Working on the conditioning of the inverse problem: choosing wavelength, angle and polarisation regimes in which the profile parameters are genuinely separable.</li>
+        <li>Contributing to the lab's measurement and analysis toolchain in MATLAB and Python, and writing up results for publication.</li>
+      </ul>
+      <div class="pills"><span class="pill">OCD metrology</span><span class="pill">RCWA</span><span class="pill">Deep learning</span><span class="pill">Wafer inspection</span></div>
+    </div>
+
     <div class="tl-item alt2" data-reveal>
       <div class="tl-head"><span class="tl-logo">JU</span><span class="tl-badge">MSc</span><h3>M.Sc., Electronics Science</h3><span class="tl-date">2023 to 2025 · Kolkata, India</span></div>
       <p class="tl-org">Jadavpur University · Department of Physics</p>
@@ -678,6 +723,23 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
         <li>Wrote the thesis and learned the habit that carries into my current work: a structural claim is worth only as much as the independent measurements behind it.</li>
       </ul>
       <div class="pills"><span class="pill">Quantum mechanics</span><span class="pill">Semiconductor devices</span><span class="pill">Nanoelectronics</span><span class="pill">Optoelectronics</span></div>
+    </div>
+
+    <div class="tl-item" data-reveal>
+      <div class="tl-head"><span class="tl-logo">CU</span><span class="tl-badge">BSc</span><h3>B.Sc. (Hons.), Physics</h3><span class="tl-date">2020 to 2023 · Kolkata, India</span></div>
+      <p class="tl-org">St. Paul's Cathedral Mission College · University of Calcutta</p>
+      <p class="desc">CGPA 7.5/10. A regular undergraduate college, not a famous one, which is worth stating plainly: the foundation matters more than the letterhead.</p>
+      <ul>
+        <li>Core training in classical and modern physics, electromagnetism, optics, statistical mechanics and mathematical methods.</li>
+        <li>Laboratory electronics, where the optics coursework first pointed toward diffraction and metrology.</li>
+        <li>Presented original work at an inter-college science exhibition.</li>
+      </ul>
+      <div class="pills"><span class="pill">Optics</span><span class="pill">Electromagnetism</span><span class="pill">Statistical mechanics</span><span class="pill">Electronics</span></div>
+    </div>
+
+    <div class="section-head" data-reveal style="margin-top:56px;margin-bottom:8px">
+      <p class="eyebrow">Selected training</p>
+      <h2 style="font-size:clamp(20px,2.4vw,24px)">Schools &amp; Workshops</h2>
     </div>
 
     <div class="tl-item alt3" data-reveal>
@@ -703,32 +765,6 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
       </ul>
       <div class="pills"><span class="pill">Device physics</span><span class="pill">Fabrication technology</span></div>
     </div>
-
-    <div class="tl-item" data-reveal>
-      <div class="tl-head"><span class="tl-logo">CU</span><span class="tl-badge">BSc</span><h3>B.Sc. (Hons.), Physics</h3><span class="tl-date">2020 to 2023 · Kolkata, India</span></div>
-      <p class="tl-org">St. Paul's Cathedral Mission College · University of Calcutta</p>
-      <p class="desc">CGPA 7.5/10. A regular undergraduate college, not a famous one, which is worth stating plainly: the foundation matters more than the letterhead.</p>
-      <ul>
-        <li>Core training in classical and modern physics, electromagnetism, optics, statistical mechanics and mathematical methods.</li>
-        <li>Laboratory electronics, where the optics coursework first pointed toward diffraction and metrology.</li>
-        <li>Presented original work at an inter-college science exhibition.</li>
-      </ul>
-      <div class="pills"><span class="pill">Optics</span><span class="pill">Electromagnetism</span><span class="pill">Statistical mechanics</span><span class="pill">Electronics</span></div>
-    </div>
-
-    <!-- gallery hidden until photos are added to assets/gallery/:
-    <div class="section-head" data-reveal style="margin-top:56px;margin-bottom:22px">
-      <p class="eyebrow">Photographs</p>
-      <h2 style="font-size:clamp(20px,2.4vw,24px)">In the Lab &amp; Field</h2>
-      <p>Lab and instrument time, cleanroom workshops, talks, and the campuses this work has run between.</p>
-    </div>
-    <div class="gallery-grid" data-reveal>
-      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/bench-1.jpg</div><div class="gallery-body"><span class="gallery-tag">Lab &amp; instruments</span><p>Optical bench at NTU's Precision Metrology Lab, where the diffraction measurements are made.</p></div></div>
-      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/cleanroom-1.jpg</div><div class="gallery-body"><span class="gallery-tag">Cleanroom &amp; workshops</span><p>Cleanroom time during the INUP-i2i workshop at IIT Kharagpur.</p></div></div>
-      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/talk-1.jpg</div><div class="gallery-body"><span class="gallery-tag">Seminars &amp; talks</span><p>Presenting current work.</p></div></div>
-      <div class="gallery-card"><div class="gallery-thumb">assets/gallery/ntu-campus.jpg</div><div class="gallery-body"><span class="gallery-tag">Taiwan &amp; travel</span><p>National Taiwan University campus, Taipei.</p></div></div>
-    </div>
-    -->
   </div>
 </section>
 
@@ -762,10 +798,27 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
       <p class="eyebrow">Recognition</p>
       <h2 style="font-size:clamp(22px,2.6vw,28px)">Awards &amp; Scholarships</h2>
     </div>
-    <div class="grid-cards" style="margin-bottom:64px">
-      <div class="simple-card"><span class="tag-yr">2026</span><h3>Chroma ATE Scholarship (致茂電子獎學金)</h3><p>NT$900,000, awarded through a national selection run by Chroma ATE Inc. Supervised by Prof. Liang-Chia Chen.</p></div>
+    <!-- Featured award: a navy panel with the poster. To feature another award later, change the
+         text and the three image paths below. Thumbnails are 440 px wide; the link opens the full poster. -->
+    <div class="award-feature" data-reveal>
+      <div>
+        <span class="tag-yr">2026 · Featured award</span>
+        <h3>Chroma ATE Scholarship <span lang="zh-Hant">(致茂電子獎學金)</span></h3>
+        <p class="award-amount">NT$900,000</p>
+        <p>Awarded through a national selection run by Chroma ATE Inc., together with a pre-placement offer to join the company after the PhD. Supervised by Prof. Liang-Chia Chen. Announced by NTU's Graduate School of Advanced Technology on 7 December 2026.</p>
+      </div>
+      <div>
+        <a class="poster" href="images/awards/chroma-scholarship-2026.jpg" target="_blank" rel="noopener" aria-label="Open the full congratulation poster">
+          <picture>
+            <source srcset="images/awards/chroma-scholarship-2026-thumb.webp" type="image/webp">
+            <img src="images/awards/chroma-scholarship-2026-thumb.jpg" width="440" height="622" loading="lazy" alt="NTU congratulation poster: Sougata Bhunia, PhD student in Nanoengineering and Science, advised by Prof. Liang-Chia Chen, receives the 2026 Chroma ATE Scholarship">
+          </picture>
+        </a>
+        <p class="poster-note">Poster from NTU GSAT · click to enlarge</p>
+      </div>
+    </div>
+    <div class="grid-cards highlight" style="margin-bottom:64px">
       <div class="simple-card"><span class="tag-yr">2026</span><h3>GSAT Elite Scholarship, National Taiwan University</h3><p>NT$25,000 a month from NTU's Graduate School of Advanced Technology.</p></div>
-      <div class="simple-card"><span class="tag-yr">2026</span><h3>Pre-placement offer, Chroma ATE Inc.</h3><p>Offer to join Chroma ATE after completing the PhD.</p></div>
       <div class="simple-card"><span class="tag-yr">2025</span><h3>TEEP Fellowship, Ministry of Education, Taiwan</h3><p>Fully funded five-month research internship at NTHU's College of Semiconductor Research, covering flight, accommodation and monthly stipend.</p></div>
       <div class="simple-card"><span class="tag-yr">2025</span><h3>INUP-i2i national selection, IIT Kharagpur</h3><p>Selected nationally for the Indian Nanoelectronics Users Programme hands-on cleanroom workshop, MeitY-funded.</p></div>
       <div class="simple-card"><span class="tag-yr">2024</span><h3>93% · Semiconductor Technology assessment, IISc CeNSE</h3><p>Top-band result in the assessed component of the CeNSE Winter School on Micro/Nanoelectronics, IISc Bangalore.</p></div>
@@ -775,7 +828,7 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
       <p class="eyebrow">Verified training</p>
       <h2 style="font-size:clamp(22px,2.6vw,28px)">Certifications</h2>
     </div>
-    <div class="grid-cards" style="margin-bottom:64px">
+    <div class="grid-cards highlight" style="margin-bottom:64px">
       <a class="simple-card" href="https://www.coursera.org/account/accomplishments/verify/4VLE0VBFGM9M" target="_blank" rel="noopener"><span class="tag-yr">Purdue · UT Austin · Intel</span><h3>Semiconductor Fabrication Fundamentals</h3><span class="verify">Verify credential →</span></a>
       <a class="simple-card" href="https://www.coursera.org/account/accomplishments/verify/7GBH5OY37483" target="_blank" rel="noopener"><span class="tag-yr">Vanderbilt University</span><h3>MATLAB Programming for Engineers &amp; Scientists</h3><span class="verify">Verify credential →</span></a>
       <a class="simple-card" href="https://www.coursera.org/account/accomplishments/verify/621ZOLDPDR36" target="_blank" rel="noopener"><span class="tag-yr">Arizona State University</span><h3>Materials Characterization</h3><span class="verify">Verify credential →</span></a>
@@ -799,6 +852,24 @@ try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) docume
       <div class="simple-card"><span class="tag-yr">M.Sc. thesis supervisor</span><h3>Dr. Kalyan Kumar Chattopadhyay</h3><p>Professor, Department of Physics, Jadavpur University, Kolkata</p><span class="verify">Contact details on request</span></div>
       <div class="simple-card"><span class="tag-yr">M.Sc. exam co-ordinator</span><h3>Dr. Jayoti Das</h3><p>Professor, Department of Physics, Jadavpur University, Kolkata</p><span class="verify">Contact details on request</span></div>
     </div>
+
+    <!-- Letters of recommendation: hidden until a letter is ready.
+         Ask the writer before putting any part of a letter online. A short quote with their name,
+         role and permission usually works better than the full PDF. To show this block, remove the
+         comment markers, put the PDF in assets/letters/ and replace the quote and names.
+    <div class="section-head" data-reveal style="margin-top:56px">
+      <p class="eyebrow">In their words</p>
+      <h2 style="font-size:clamp(22px,2.6vw,28px)">Letters of Recommendation</h2>
+    </div>
+    <div class="grid-cards highlight">
+      <figure class="simple-card quote-card">
+        <span class="tag-yr">Chroma ATE Inc. · 2026 internship</span>
+        <blockquote>"Short quote from the letter, used with the writer's permission."</blockquote>
+        <figcaption>Writer's name, role</figcaption>
+        <a class="verify" href="assets/letters/chroma-recommendation.pdf" target="_blank" rel="noopener">Read the full letter →</a>
+      </figure>
+    </div>
+    -->
   </div>
 </section>
 
