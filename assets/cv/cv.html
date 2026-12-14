@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sougata Bhunia · CV</title>
+<!--
+  Source for assets/Sougata-Bhunia-CV.pdf.
+  To rebuild after editing:
+    1. Put SourceSerif4[opsz,wght].ttf and SourceSerif4-Italic[opsz,wght].ttf
+       (OFL, from github.com/google/fonts, ofl/sourceserif4) in a folder named fonts/ next to this file.
+    2. pip install weasyprint
+    3. weasyprint cv.html ../Sougata-Bhunia-CV.pdf
+  Inter must be installed on the system for the headings; otherwise any sans-serif is used.
+  Keep it to two A4 pages. Check page count after every edit.
+-->
+<style>
+@font-face{font-family:"Source Serif 4";src:url("fonts/SourceSerif4[opsz,wght].ttf");font-weight:200 900;font-style:normal}
+@font-face{font-family:"Source Serif 4";src:url("fonts/SourceSerif4-Italic[opsz,wght].ttf");font-weight:200 900;font-style:italic}
+
+/* Palette matches the website: navy text, coral accent used only for rules and small marks. */
+:root{--navy:#14213D;--coral:#C2453A;--muted:#5A6275;--rule:#D9D2C4}
+
+@page{size:A4;margin:15mm 16mm 14mm 16mm;
+  @bottom-right{content:"Sougata Bhunia · CV · page " counter(page) " of " counter(pages);font:7.5pt Inter,sans-serif;color:#5A6275}}
+
+html{font-family:"Source Serif 4","WenQuanYi Zen Hei",serif;font-size:9.6pt;line-height:1.38;color:var(--navy)}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+header{border-bottom:2px solid var(--coral);padding-bottom:7pt;margin-bottom:4pt}
+h1{font-size:22pt;font-weight:600;margin:0;letter-spacing:.2pt}
+.role{font-size:11pt;font-style:italic;margin:1pt 0 5pt}
+.contact{font-family:Inter,sans-serif;font-size:7.8pt;color:var(--muted)}
+.contact span{white-space:nowrap}
+.contact span+span::before{content:"·";margin:0 4pt;color:var(--coral)}
+
+/* Section headings */
+h2{font-family:Inter,sans-serif;font-size:8.6pt;font-weight:600;letter-spacing:1.4pt;text-transform:uppercase;
+   margin:11pt 0 4pt;padding-bottom:2pt;border-bottom:.6pt solid var(--rule);break-after:avoid}
+
+/* One entry = title line + place line + optional bullets */
+.entry{margin:0 0 6pt;break-inside:avoid}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10pt}
+.what{font-weight:600}
+.when{font-family:Inter,sans-serif;font-size:8pt;color:var(--muted);white-space:nowrap}
+.where{font-style:italic;color:var(--muted)}
+ul{margin:2pt 0 0;padding-left:12pt}
+li{margin:0 0 1.5pt}
+li::marker{color:var(--coral)}
+p{margin:0 0 4pt}
+
+/* Two-column key/value lists for skills */
+.kv{display:grid;grid-template-columns:30mm 1fr;gap:2pt 8pt}
+.kv .k{font-family:Inter,sans-serif;font-size:8pt;font-weight:600;color:var(--muted);padding-top:1pt}
+
+.refs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8pt}
+.refs div{font-size:9pt}
+.small{font-size:8.6pt;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sougata Bhunia</h1>
+  <p class="role">PhD researcher in optical critical dimension metrology, National Taiwan University</p>
+  <div class="contact">
+    <span><a href="mailto:d14k46004@ntu.edu.tw">d14k46004@ntu.edu.tw</a></span>
+    <span><a href="https://sougataresearch.github.io/portfolio/">sougataresearch.github.io/portfolio</a></span>
+    <span><a href="https://linkedin.com/in/sougata-bhunia85">linkedin.com/in/sougata-bhunia85</a></span>
+    <span><a href="https://github.com/sougatabhunia85">github.com/sougatabhunia85</a></span>
+  </div>
+</header>
+
+<h2>Research focus</h2>
+<p>Recovering the width, height and sidewall angle of sub-wavelength semiconductor structures from the light they diffract, by inverting rigorous coupled-wave analysis (RCWA) models, together with physics-informed super-resolution imaging for wafer inspection.</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="what">PhD, Nanoengineering and Nanoscience</span><span class="when">Feb 2026 – 2031 (expected)</span></div>
+  <div class="where">National Taiwan University, Graduate School of Advanced Technology · Precision Metrology Lab · Advisor: Prof. Liang-Chia Chen</div>
+  <ul>
+    <li>Spectroscopic scatterometry of periodic nanostructures with RCWA inverse fitting for CD, height and sidewall angle.</li>
+    <li>Super-resolution networks trained on RCWA-simulated optical pairs, with a physics-consistency loss.</li>
+    <li>Choice of wavelength, angle and polarisation regimes in which profile parameters stay separable.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">M.Sc., Electronics Science</span><span class="when">2023 – 2025</span></div>
+  <div class="where">Jadavpur University, Department of Physics, Kolkata · CGPA 7.72/10</div>
+  <ul><li>Thesis: lead-free high-entropy perovskite oxide nanomaterials, supervised by Prof. K. K. Chattopadhyay.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">B.Sc. (Hons.), Physics</span><span class="when">2020 – 2023</span></div>
+  <div class="where">St. Paul's Cathedral Mission College, University of Calcutta · CGPA 7.5/10</div>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><span class="what">Research Intern, RCWA solver development</span><span class="when">Jul – Sep 2026</span></div>
+  <div class="where">Chroma ATE Inc., Taiwan</div>
+  <ul>
+    <li>Wrote a pure-Python RCWA solver from first principles for thin-film stacks, 1D lamellar gratings and 2D-periodic patterned layers, using Redheffer star-product S-matrix cascading.</li>
+    <li>Added dispersive materials (Sellmeier, Cauchy, Lorentz, Drude, Drude-Lorentz, tabulated n,k), anisotropic permittivity tensors and sloped sidewalls by staircase approximation with slice-count convergence studies.</li>
+    <li>Checked each capability against the S4 reference solver, analytic Fresnel/TMM results or Moharam &amp; Gaylord (1995) before merging; documented a numerical failure contract with conditioning diagnostics.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">Research Intern, TEEP program</span><span class="when">Aug – Dec 2025</span></div>
+  <div class="where">National Tsing Hua University, College of Semiconductor Research, Hsinchu · with Prof. Sourav De</div>
+  <ul>
+    <li>Material growth, deposition, patterning and electrical testing of devices, relating measured behaviour back to process conditions.</li>
+  </ul>
+</div>
+
+<h2>Awards and scholarships</h2>
+<div class="entry">
+  <div class="row"><span class="what">Chroma ATE Scholarship (致茂電子獎學金), NT$900,000</span><span class="when">2026</span></div>
+  <div class="where">National selection by Chroma ATE Inc., with a pre-placement offer to join the company after the PhD</div>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">GSAT Elite Scholarship, NT$25,000 per month</span><span class="when">2026</span></div>
+  <div class="where">Graduate School of Advanced Technology, National Taiwan University</div>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">TEEP Fellowship</span><span class="when">2025</span></div>
+  <div class="where">Ministry of Education, Taiwan · fully funded five-month internship at NTHU</div>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">INUP-i2i national selection</span><span class="when">2025</span></div>
+  <div class="where">Indian Nanoelectronics Users Programme, IIT Kharagpur (MeitY-funded)</div>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">93% in Semiconductor Technology assessment</span><span class="when">2024</span></div>
+  <div class="where">Winter School on Micro/Nanoelectronics, CeNSE, IISc Bangalore</div>
+</div>
+
+<h2>Publications and theses</h2>
+<div class="entry">
+  <div class="row"><span class="what">Physics-informed super-resolution for optical critical-dimension metrology</span><span class="when">in preparation</span></div>
+  <div class="where">First-author manuscript, target submission 2027</div>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">Lead-free high-entropy perovskite oxide nanomaterials: synthesis and characterisation</span><span class="when">2025</span></div>
+  <div class="where">M.Sc. thesis, Jadavpur University</div>
+</div>
+
+<h2>Schools and workshops</h2>
+<div class="entry">
+  <div class="row"><span class="what">INUP-i2i Hands-on Workshop, ten days</span><span class="when">Feb 2025</span></div>
+  <div class="where">IIT Kharagpur · cleanroom lithography, deposition, etch and characterisation</div>
+</div>
+<div class="entry">
+  <div class="row"><span class="what">Winter School on Micro/Nanoelectronics, twelve days</span><span class="when">Dec 2024</span></div>
+  <div class="where">Centre for Nano Science and Engineering, IISc Bangalore · device physics and fabrication</div>
+</div>
+
+<h2>Skills</h2>
+<div class="kv">
+  <span class="k">Modelling</span><span>RCWA, S-matrix methods, Fresnel/TMM, inverse fitting and regression</span>
+  <span class="k">Programming</span><span>Python (NumPy, SciPy, PyTorch, pytest), MATLAB, Git, LaTeX, Origin</span>
+  <span class="k">Measurement</span><span>Spectroscopic scatterometry, ellipsometry, XRD with Rietveld refinement, FESEM/EDS, UV-Vis, TGA/DSC</span>
+  <span class="k">Fabrication</span><span>Sol-gel synthesis, cleanroom lithography, deposition and etch, electrical device testing</span>
+</div>
+
+<h2>Certifications</h2>
+<p>Semiconductor Fabrication Fundamentals (Purdue, UT Austin, Intel) · MATLAB Programming for Engineers and Scientists (Vanderbilt) · Materials Characterization (Arizona State) · Nanotechnology and Nanodevices (Duke, UNC, NC State)</p>
+
+<h2>Talks</h2>
+<div class="entry">
+  <div class="row"><span>Semiconductor synthesis and device process flow, internship review, NTHU</span><span class="when">2025</span></div>
+  <div class="row"><span>Lead-free high-entropy perovskite oxides, M.Sc. thesis defence, Jadavpur University</span><span class="when">2025</span></div>
+</div>
+
+<h2>References</h2>
+<div class="refs">
+  <div><span class="what">Prof. Liang-Chia Chen</span><br><span class="where">PhD advisor, Distinguished Professor, National Taiwan University</span></div>
+  <div><span class="what">Prof. Kalyan Kumar Chattopadhyay</span><br><span class="where">M.Sc. thesis supervisor, Department of Physics, Jadavpur University</span></div>
+  <div><span class="what">Prof. Jayoti Das</span><br><span class="where">Department of Physics, Jadavpur University</span></div>
+</div>
+<p class="small" style="margin-top:4pt">Contact details on request.</p>
+
+</body>
+</html>
