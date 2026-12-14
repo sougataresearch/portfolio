@@ -129,7 +129,9 @@ nav.links a.active::after{content:"";position:absolute;left:0;right:0;bottom:6px
 .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"text stage";gap:clamp(24px,4vw,56px);align-items:center}
 .hero-inner > div{grid-area:text}
 .hero-inner > .stage{grid-area:stage}
-.avatar-wrap{width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--band-rule);border:2px solid var(--band-rule);margin-bottom:20px}
+/* Profile photo: 168 px on wide screens, 128 px on phones. The coral ring uses --hi. */
+.avatar-wrap{width:168px;height:168px;border-radius:50%;overflow:hidden;background:var(--band-rule);border:3px solid var(--hi);box-shadow:0 0 0 6px var(--band-rule);margin-bottom:24px}
+@media (max-width:820px){.avatar-wrap{width:128px;height:128px}}
 .avatar-wrap picture{display:block;width:100%;height:100%}
 .avatar-wrap img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero h1{font-size:clamp(46px,7.4vw,88px);font-weight:600;line-height:1;letter-spacing:-.02em;margin-bottom:22px}
